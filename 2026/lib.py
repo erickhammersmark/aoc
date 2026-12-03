@@ -62,10 +62,12 @@ class Board(list):
 
     def neighbors(self, pos, diagonal=False, include_oob=False):
         neighbors = []
-        R_up = pos[self.R] - 1
-        R_down = pos[self.R] + 1
-        C_left = pos[self.C] - 1
-        C_right = pos[self.C] + 1
+        R = pos[self.R]
+        C = pos[self.C]
+        R_up = R - 1
+        R_down = R + 1
+        C_left = C - 1
+        C_right = C + 1
 
         if diagonal:
             neighbors.append((R_up, C_left))
@@ -73,10 +75,10 @@ class Board(list):
             neighbors.append((R_down, C_right))
             neighbors.append((R_down, C_left))
 
-        neighbors.append((R_up, pos[self.C]))
-        neighbors.append((R_down, pos[self.C]))
-        neighbors.append((pos[self.R], C_left))
-        neighbors.append((pos[self.R], C_right))
+        neighbors.append((R_up, C))
+        neighbors.append((R_down, C))
+        neighbors.append((R, C_left))
+        neighbors.append((R, C_right))
 
         def tooobornottooob(neighbor):
             if include_oob:
