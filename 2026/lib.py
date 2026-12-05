@@ -183,3 +183,17 @@ def try_trie(trie, letters):
             return None
         head = head[letter]
 
+class CircularList(list):
+    def __init__(self, *args, **kwargs):
+        self.pos = 0
+        super().__init__(*args, **kwargs)
+
+    def __next__(self):
+        if self.pos >= len(self):
+            self.pos = 0
+        self.pos += 1
+        return self[self.pos - 1]
+
+    def __iter__(self):
+        return self
+
